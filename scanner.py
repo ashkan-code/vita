@@ -41,7 +41,7 @@ def main():
     spot = {x["symbol"] for x in info if x["status"]=="TRADING" and x["quoteAsset"]=="USDT"}
     tickers = get(BIN+"/ticker/24hr")
     top = sorted((x for x in tickers if x["symbol"] in spot and x["symbol"] in xt_symbols),
-                 key=lambda x: float(x.get("quoteVolume",0)), reverse=True)[:200]
+                 key=lambda x: float(x.get("quoteVolume",0)), reverse=True)[:50]
     btc = trend("BTCUSDT", "15m")
     signals = []
     for t in top:
